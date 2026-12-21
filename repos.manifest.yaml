@@ -1,0 +1,9 @@
+version: 1
+productline: "HAUT软件专业课设报告小助手"
+repos:
+  - name: "HAUT软件专业课设报告小助手-workbench"
+    role: "workbench"
+  - name: "HAUT软件专业课设报告小助手"
+    role: "business"
+    tech: ["unknown"]
+    depends_on: []
