@@ -1,0 +1,4 @@
+change: "v02-docx-parser-and-rules"
+target_repos:
+  - "HAUT软件专业课设报告小助手"
+exploration_handoff_path: ".openspec/changes/v02-docx-parser-and-rules/exploration-handoff.md"

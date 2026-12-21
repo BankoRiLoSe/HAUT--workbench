@@ -21,4 +21,4 @@ branch_name: "feature/20261221-report-format"
 
 | # | Change | 状态 | 涉及系统 | 依赖 | 优先级 |
 |---|--------|------|---------|------|--------|
-| 1 | - | - | - | - | - |
+| 1 | `v02-docx-parser-and-rules`（v0.2 DOCX 解析、规则提取与 P0 与 P1 检查修改） | explore | `HAUT软件专业课设报告小助手` | 无 | P0 |
