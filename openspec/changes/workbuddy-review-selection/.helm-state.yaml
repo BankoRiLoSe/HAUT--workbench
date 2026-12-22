@@ -1,0 +1,46 @@
+# 复制到 .openspec/changes/<name>/.helm-state.yaml 并按 change 更新
+# 权威字段：本文件是 state 的唯一结构定义；derive 出来的五个旗标一旦写入只读不改。
+
+# ── 执行策略 ────────────────────────────────────────────
+# turbo  | 少往返：延迟编译/延迟 UT/集中审查/零 per-task commit
+# strict | 强隔离：逐 task 编译+审查+（按 auto_commit）commit
+apply_mode: turbo
+
+# 以下五个旗标由 apply_mode 派生，apply S1.3 写入，后续阶段只读不推导。
+# 任何阶段都不得自行推断，必须以本文件为准。
+effectiveAutoCommit: false
+autoCommitForcedOff: true
+compileDeferred: true
+utDeferred: true
+unifiedVerifyRequired: true
+
+# ── 分支与仓库范围 ──────────────────────────────────────
+branch_name: feature/workbuddy-review-selection
+target_repos: ["HAUT软件专业课设报告小助手"]
+base_commit: abf8f6920ba42a3aa1b67d26564f44da7c89e6d6
+
+# ── 流程状态 ────────────────────────────────────────────
+current_phase: verify
+complexity_mode: standard
+execution_mode: serial
+active_task: ""
+active_review_stage: ""
+last_verified_task: "Task 6"
+reverse_sync_required: false
+exploration_handoff_path: openspec/changes/workbuddy-review-selection/exploration-handoff.md
+design_review_rounds: 0
+design_review_passed: false
+design_review_status: skipped-by-turbo
+design_review_path: ""
+design_review_verdict: ""
+sprint_state_path: ""
+known_issues: ["原仓库无法写入，交付独立副本的补丁与压缩包", "尚未在 WorkBuddy 实机验收"]
+propose_artifacts_complete: true
+user_confirm_apply: true
+verify_complete: false            # archive S2 前置校验；verify 全通过后置 true
+
+# ── 证据风格 ────────────────────────────────────────────
+evidence_style: unified            # per-task | unified（unifiedVerifyRequired: true 时由 apply 写入 unified）
+
+# ── 外部验收流程：默认 none；接入外部测试平台时改 required，并在 verify 读取
+external_verification: none
