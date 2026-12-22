@@ -41,4 +41,4 @@ label: report-format | 长度: 13 | 是否合规: ✅
 
 - `helm-explorer` 子代理产出决策树 `D1` 至 `D28`（共 28 个节点），覆盖依赖核实、战略、命名、选型与数值常量五类。
 - 全部节点已解析（`D1` 至 `D8` 为代码核实，`D9` 至 `D28` 均有用户原话确认），3 项客观阻塞均属技术限制。
-- 交接文档已落盘至 `.openspec/changes/v02-docx-parser-and-rules/exploration-handoff.md` 与 `20-design/handoffs/v02-docx-parser-and-rules.md`，未修改任何业务代码。
+- 交接文档已落盘至 `openspec/changes/v02-docx-parser-and-rules/exploration-handoff.md` 与 `20-design/handoffs/v02-docx-parser-and-rules.md`，未修改任何业务代码。

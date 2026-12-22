@@ -1,6 +1,6 @@
 # Exploration Handoff — v02-docx-parser-and-rules
 
-本文件是特征容器 `features/2026/20261221_课设报告格式助手/` 对应的探索交接副本，完整决策清单、客观阻塞与下一步建议以 [exploration-handoff.md](../../../../.openspec/changes/v02-docx-parser-and-rules/exploration-handoff.md) 为单一真源。
+本文件是特征容器 `features/2026/20261221_课设报告格式助手/` 对应的探索交接副本，完整决策清单、客观阻塞与下一步建议以 [exploration-handoff.md](../../../../openspec/changes/v02-docx-parser-and-rules/exploration-handoff.md) 为单一真源。
 
 - **change-id**：`v02-docx-parser-and-rules`
 - **中文名称**：v0.2 DOCX 解析、规则提取与 P0 与 P1 检查修改

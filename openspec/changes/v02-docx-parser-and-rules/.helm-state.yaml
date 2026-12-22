@@ -1,0 +1,42 @@
+# 执行策略
+apply_mode: strict
+
+# 由 apply S1.3 派生写入，后续阶段只读不推导
+effectiveAutoCommit: false
+autoCommitForcedOff: false
+compileDeferred: false
+utDeferred: false
+unifiedVerifyRequired: false
+
+# 分支与仓库范围
+branch_name: "feature/20261221-report-format"
+target_repos:
+  - "HAUT软件专业课设报告小助手"
+base_commit: "5902b399b87739e18aa30eebde5c04029b2646af"
+
+# 流程状态
+current_phase: propose
+complexity_mode: standard
+execution_mode: serial
+active_task: ""
+active_review_stage: design_review
+last_verified_task: ""
+reverse_sync_required: false
+exploration_handoff_path: "openspec/changes/v02-docx-parser-and-rules/exploration-handoff.md"
+design_review_rounds: 2
+design_review_passed: true
+design_review_status: passed
+design_review_path: "openspec/changes/v02-docx-parser-and-rules/log.md"
+design_review_verdict: "PASS"
+design_review_agent: "design-reviewer"
+sprint_state_path: ""
+known_issues: []
+propose_artifacts_complete: true
+user_confirm_apply: false
+verify_complete: false
+
+# 证据风格
+evidence_style: per-task
+
+# 外部验收流程
+external_verification: none
