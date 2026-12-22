@@ -1,6 +1,6 @@
 # Tasks — v02-docx-parser-and-rules
 
-apply_mode: strict
+apply_mode: turbo
 
 > 本行必须与 `.helm-state.yaml` 的 `apply_mode` 一致；不一致触发 Reverse Sync。
 
@@ -26,13 +26,13 @@ Task 3 (rules.py 55 对象、三档互斥、三态、显式优先与冲突)
 Task 6 ── Task 7 (SKILL.md 流程与边界更新，及 dev/PROGRESS.md 追加记录)
 ```
 
-- **可并行小组**：`Task 1` 与 `Task 3` 互不共享文件，理论上可并行；因 `apply_mode: strict` 且 `execution_mode: serial`，本轮按 `Task 1 → 2 → 3 → 4 → 5 → 6 → 7` 串行推进。
+- **可并行小组**：`Task 1` 与 `Task 3` 互不共享文件，理论上可并行；因 `apply_mode: turbo` 且 `execution_mode: serial`，本轮按 `Task 1 → 2 → 3 → 4 → 5 → 6 → 7` 串行推进。
 - **串行原因**：`Task 2` 依赖 `Task 1` 修改同一文件 `docx_reader.py`；`Task 4` 同时依赖 `docx_reader.py` 与 `rules.py` 并重构 `report.py`；`Task 5` 与 `Task 4` 共享 `report.py`；`Task 6` 的 `tools.pack()` 会执行全量测试并打包 `docx_reader.py`、`rules.py` 与 `report.py`，因此依赖 `Task 5` 完成后才能验证；`Task 7` 需等全部脚本与打包校验落定。
 - **Git Worktree 分组建议**：单一业务仓 `HAUT软件专业课设报告小助手` 内按单分支串行执行，无需额外创建多个 Worktree。
 
 ## Wave 1
 
-- [ ] Task 1: 在 `docx_reader.py` 实现 DOCX 多部件解包与样式编号批注分节解析
+- [x] Task 1: 在 `docx_reader.py` 实现 DOCX 多部件解包与样式编号批注分节解析
   - type: code
   - 色标：🟡
   - files:
@@ -55,7 +55,7 @@ Task 6 ── Task 7 (SKILL.md 流程与边界更新，及 dev/PROGRESS.md 追�
   - 最小验证:
     - `.\dev\run.cmd test`
 
-- [ ] Task 2: 在 `docx_reader.py` 实现跨容器线索、文本截断、长文档切块与可选 `.doc` 转换
+- [x] Task 2: 在 `docx_reader.py` 实现跨容器线索、文本截断、长文档切块与可选 `.doc` 转换
   - type: code
   - 色标：🟡
   - files:
@@ -78,7 +78,7 @@ Task 6 ── Task 7 (SKILL.md 流程与边界更新，及 dev/PROGRESS.md 追�
   - 最小验证:
     - `.\dev\run.cmd test`
 
-- [ ] Task 3: 在 `rules.py` 实现 55 对象字典、三档分类、三态校验、显式优先归并与冲突聚合
+- [x] Task 3: 在 `rules.py` 实现 55 对象字典、三档分类、三态校验、显式优先归并与冲突聚合
   - type: code
   - 色标：🟡
   - files:
@@ -103,7 +103,7 @@ Task 6 ── Task 7 (SKILL.md 流程与边界更新，及 dev/PROGRESS.md 追�
 
 ## Wave 2
 
-- [ ] Task 4: 重构 `report.py` 实现 P0 全属性容差检查、局部修改与写后复查
+- [x] Task 4: 重构 `report.py` 实现 P0 全属性容差检查、局部修改与写后复查
   - type: code
   - 色标：🔴
   - files:
@@ -126,7 +126,7 @@ Task 6 ── Task 7 (SKILL.md 流程与边界更新，及 dev/PROGRESS.md 追�
   - 最小验证:
     - `.\dev\run.cmd test`
 
-- [ ] Task 5: 在 `report.py` 扩展 P1 可机检项、受保护空段拒绝、页眉页脚防误改与稳定写后复查
+- [x] Task 5: 在 `report.py` 扩展 P1 可机检项、受保护空段拒绝、页眉页脚防误改与稳定写后复查
   - type: code
   - 色标：🔴
   - files:
@@ -151,7 +151,7 @@ Task 6 ── Task 7 (SKILL.md 流程与边界更新，及 dev/PROGRESS.md 追�
 
 ## Wave 3
 
-- [ ] Task 6: 更新 `dev/tools.py` 打包清单并在新建 `dev/tests/test_tools.py` 增加打包校验测试
+- [x] Task 6: 更新 `dev/tools.py` 打包清单并在新建 `dev/tests/test_tools.py` 增加打包校验测试
   - type: code
   - 色标：🟢
   - files:
@@ -173,7 +173,7 @@ Task 6 ── Task 7 (SKILL.md 流程与边界更新，及 dev/PROGRESS.md 追�
   - 最小验证:
     - `.\dev\run.cmd pack`
 
-- [ ] Task 7: 更新 `dev/haut-report-assistant/SKILL.md` 交互流程与按需加载约束并追加 `dev/PROGRESS.md`
+- [x] Task 7: 更新 `dev/haut-report-assistant/SKILL.md` 交互流程与按需加载约束并追加 `dev/PROGRESS.md`
   - type: docs
   - 色标：🟢
   - files:

@@ -1,12 +1,12 @@
 # 执行策略
-apply_mode: strict
+apply_mode: turbo
 
 # 由 apply S1.3 派生写入，后续阶段只读不推导
 effectiveAutoCommit: false
-autoCommitForcedOff: false
-compileDeferred: false
-utDeferred: false
-unifiedVerifyRequired: false
+autoCommitForcedOff: true
+compileDeferred: true
+utDeferred: true
+unifiedVerifyRequired: true
 
 # 分支与仓库范围
 branch_name: "feature/20261221-report-format"
@@ -15,12 +15,12 @@ target_repos:
 base_commit: "5902b399b87739e18aa30eebde5c04029b2646af"
 
 # 流程状态
-current_phase: propose
+current_phase: apply
 complexity_mode: standard
 execution_mode: serial
 active_task: ""
-active_review_stage: design_review
-last_verified_task: ""
+active_review_stage: complete
+last_verified_task: "Task 7"
 reverse_sync_required: false
 exploration_handoff_path: "openspec/changes/v02-docx-parser-and-rules/exploration-handoff.md"
 design_review_rounds: 2
@@ -32,11 +32,16 @@ design_review_agent: "design-reviewer"
 sprint_state_path: ""
 known_issues: []
 propose_artifacts_complete: true
-user_confirm_apply: false
+user_confirm_apply: true
 verify_complete: false
 
 # 证据风格
-evidence_style: per-task
+evidence_style: unified
 
 # 外部验收流程
 external_verification: none
+
+# 运行时会话配置（来自 .agents/helm-workflow.local.yaml）
+runtime:
+  auto_commit: false
+  commit_message_guidance: ""
